@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Formulaire d'adhésion - Club Scientifique Errazi</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+body { font-family:"Poppins",sans-serif; background:url('https://i.postimg.cc/sf5vgt93/Capture-d-ecran-2025-10-23-220737.png') center/cover fixed; margin:0; padding:0; color:#fff; text-align:center; overflow-x:hidden;}
+body::before {content:""; position:fixed; inset:0; background:rgba(0,0,0,0.55); backdrop-filter:blur(7px); z-index:-1;}
+header {display:flex; justify-content:center; align-items:center; padding:15px; background:rgba(255,255,255,0.05); backdrop-filter:blur(10px); border-bottom:1px solid rgba(255,255,255,0.1);}
+header img {width:65px; height:65px; margin-right:12px; animation:float 3s ease-in-out infinite;}
+header h1 {font-size:24px; color:#00ffc8; letter-spacing:1px;}
+@keyframes float {0%{transform:translateY(0);}50%{transform:translateY(-5px);}100%{transform:translateY(0);}}
+main {max-width:650px; margin:40px auto; background:rgba(255,255,255,0.08); padding:30px; border-radius:20px; box-shadow:0 4px 20px rgba(0,0,0,0.3); backdrop-filter:blur(12px); animation:fadeInUp 1s ease;}
+@keyframes fadeInUp {from{opacity:0; transform:translateY(25px);} to{opacity:1; transform:translateY(0);}}
+main h2 {color:#00e0b8; font-size:24px;}
+p.intro {color:#ddd; font-size:15px; margin-bottom:20px;}
+label {display:block; text-align:left; margin:10px 0 5px; color:#fff;}
+input, select, textarea {width:100%; padding:12px; border:none; border-radius:10px; font-size:14px; margin-bottom:15px; background:rgba(255,255,255,0.95); color:#000;}
+textarea {resize:vertical; min-height:80px; opacity:0; transform:scale(0.95); transition:0.35s ease;}
+textarea.show {opacity:1; transform:scale(1);}
+button {background:linear-gradient(135deg,#00e0b8,#00b4d8); color:#fff; border:none; padding:12px 25px; border-radius:12px; cursor:pointer; font-size:15px; font-weight:600; transition:0.25s;}
+button:hover {transform:scale(1.03); box-shadow:0 0 15px #00e0b8;}
+.grid {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px; margin-top:20px;}
+.card {position:relative; background:rgba(255,255,255,0.1); border-radius:18px; padding:20px; cursor:pointer; transition:all 0.3s ease; box-shadow:0 4px 15px rgba(0,0,0,0.25);}
+.card:hover {transform:translateY(-5px); box-shadow:0 6px 18px rgba(0,0,0,0.4);}
+.card img {width:70px; height:70px; margin-bottom:10px;}
+.card h3 {color:#00ffc8; margin:0 0 6px 0;}
+.card p {font-size:13px; color:#f0f0f0; margin:0;}
+.selected {background:linear-gradient(135deg, rgba(0,224,184,0.7), rgba(0,180,216,0.7)); box-shadow:0 0 20px rgba(0,224,184,0.6); transform:scale(1.03);}
+.selected::after {content:"✔"; position:absolute; top:10px; right:10px; background:#fff; color:#00b4d8; border-radius:50%; width:25px; height:25px; line-height:25px; font-weight:700; animation:pulse 1.5s infinite;}
+@keyframes pulse {0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+.modal {position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.75); display:flex; justify-content:center; align-items:center; visibility:hidden; opacity:0; transition:0.35s; z-index:999;}
+.modal.show {visibility:visible; opacity:1;}
+.modal-content {background:rgba(255,255,255,0.15); backdrop-filter:blur(10px); padding:30px; border-radius:20px; text-align:center; max-width:420px; animation:fadeInScale 0.5s ease; color:#fff;}
+@keyframes fadeInScale {from{transform:scale(.9); opacity:0} to{transform:scale(1); opacity:1}}
+.modal-content h3 {color:#00ffc8; font-size:22px; margin-bottom:10px;}
+.modal-content p {color:#fff; font-size:15px; margin-bottom:15px;}
+.modal-content button {background:#00b4d8; padding:10px 20px; border:none; border-radius:10px; color:white; cursor:pointer;}
+#errorModal .modal-content {background:rgba(255,0,0,0.14); border:1px solid rgba(255,100,100,0.45);}
+#errorModal h3 {color:#ff8b8b;}
+footer {margin-top:40px; padding:20px; background: rgba(255,255,255,0.05); font-size:14px; color:#ccc;}
+.instagram {display:inline-flex; width:55px; height:55px; align-items:center; justify-content:center; background: radial-gradient(circle at 30% 107%,#fdf497 0%,#fd5949 45%,#d6249f 60%,#285AEB 90%); border-radius:50%; font-size:24px; color:white; text-decoration:none; transition:transform .25s;}
+.instagram:hover {transform:scale(1.12);}
+</style>
+</head>
+<body>
+
+<header>
+  <img src="https://i.postimg.cc/cLyhnqPm/IMG-5811.png" alt="Logo Club Errazi">
+  <h1>Club Scientifique Errazi</h1>
+</header>
+
+<main>
+  <h2>Rejoignez notre aventure scientifique !</h2>
+  <p class="intro">Faites partie d'une équipe passionnée qui explore, crée et innove. Remplissez le formulaire ci-dessous pour rejoindre votre comité préféré !</p>
+
+  <form id="inscriptionForm" autocomplete="off">
+    <label for="name">Nom complet :</label>
+    <input type="text" id="name" name="name" placeholder="Votre nom complet" required>
+
+    <label for="matricule">Numéro d'inscription :</label>
+    <input type="text" id="matricule" name="matricule" placeholder="Exemple : 232512XXX" required>
+
+    <label for="phone">Numéro de téléphone :</label>
+    <input type="tel" id="phone" name="phone" placeholder="Exemple : 0555123456" required>
+
+    <label for="year">Année d'étude :</label>
+    <select id="year" name="year" required>
+      <option value="">-- Sélectionnez --</option>
+      <option>1ère année</option>
+      <option>2ème année</option>
+      <option>3ème année</option>
+      <option>4ème année</option>
+      <option>5ème année</option>
+    </select>
+
+    <h3>Choisissez un comité :</h3>
+    <div class="grid">
+      <div class="card" onclick="selectCard(this,'Comité Médias')">
+        <img src="https://i.postimg.cc/t1vVTk9s/telechargement.jpg" alt="Médias">
+        <h3>Comité Médias</h3>
+        <p>Création visuelle, photographie et communication du club.</p>
+      </div>
+      <div class="card" onclick="selectCard(this,'Comité Organisation')">
+        <img src="https://i.postimg.cc/xkpbC59T/kalendar-znacok-dizajn-vektor-PNG-povestka-dna-klipart-kalendar-Kalendar-PNG-kartinki-i-png-r.jpg" alt="Organisation">
+        <h3>Comité Organisation</h3>
+        <p>Coordonne les activités et événements du club.</p>
+      </div>
+      <div class="card" onclick="selectCard(this,'Comité Culturel')">
+        <img src="https://i.postimg.cc/Kzx70pVP/telechargement-1.jpg" alt="Culturel">
+        <h3>Comité Culturel</h3>
+        <p>Anime la vie intellectuelle et artistique du club.</p>
+      </div>
+      <div class="card" onclick="selectCard(this,'Comité Scientifique')">
+        <img src="https://i.postimg.cc/Twnd3CYk/Science-equipment-Free-Vector.jpg" alt="Scientifique">
+        <h3>Comité Scientifique</h3>
+        <p>Projets de recherche, innovation et conférences.</p>
+      </div>
+    </div>
+
+    <label id="reasonLabel" style="display:none;" for="reason">Pourquoi avez-vous choisi ce comité ?</label>
+    <textarea id="reason" name="reason" placeholder="Expliquez vos motivations..."></textarea>
+
+    <button type="submit">Envoyer</button>
+  </form>
+</main>
+
+<div class="modal" id="successModal">
+  <div class="modal-content">
+    <h3>🎉 Succès !</h3>
+    <p>شكرا لقد تم قبول طلبك يرجى التوجه الى المكتب لاكمال التسجيلات</p>
+    <button onclick="closeModal('successModal')">Fermer</button>
+  </div>
+</div>
+
+<div class="modal" id="errorModal">
+  <div class="modal-content">
+    <h3>⚠️ Erreur !</h3>
+    <p>Une erreur est survenue lors de l’envoi.<br>Vérifiez votre connexion ou réessayez plus tard.</p>
+    <button onclick="closeModal('errorModal')">Fermer</button>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Club Scientifique Errazi — Tous droits réservés</p>
+  <a href="https://www.instagram.com/club_errazi/" class="instagram" target="_blank">📷</a>
+</footer>
+
+<script>
+let selectedComite = null;
+function selectCard(card, name) {
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  selectedComite = name;
+  document.getElementById("reasonLabel").style.display="block";
+  document.getElementById("reason").classList.add("show");
+}
+
+document.getElementById("inscriptionForm").addEventListener("submit", async function(e){
+  e.preventDefault();
+  const name = document.getElementById('name').value.trim();
+  const matricule = document.getElementById('matricule').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const year = document.getElementById('year').value.trim();
+  const reason = document.getElementById('reason').value.trim();
+  if(!name || !matricule || !phone || !year || !selectedComite || !reason) {
+    document.getElementById("errorModal").classList.add("show");
+    return;
+  }
+  const entry = { name, matricule, phone, year, comite: selectedComite, reason };
+  try {
+    const response = await fetch("https://formspree.io/f/mqayrvzj", {
+      method:"POST",
+      headers: {"Accept":"application/json","Content-Type":"application/json"},
+      body: JSON.stringify(entry)
+    });
+
+    if (response.ok) {
+      document.getElementById("successModal").classList.add("show");
+      document.getElementById("inscriptionForm").reset();
+      document.querySelectorAll('.card').forEach(c => c.classList.remove('selected'));
+      selectedComite = null;
+      document.getElementById("reason").classList.remove("show");
+      document.getElementById("reasonLabel").style.display = "none";
+    } else {
+      document.getElementById("errorModal").classList.add("show");
+    }
+
+  } catch (err) {
+    console.error(err);
+    document.getElementById("errorModal").classList.add("show");
+  }
+});
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+</script>
+
+</body>
+</html>
