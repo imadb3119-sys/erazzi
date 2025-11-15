@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Spiruline - Présentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            background: #0a0e27;
+            color: #fff;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            opacity: 0;
+            transition: opacity 0.6s ease-in-out;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 60px;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a2456 100%);
+        }
+
+        .slide.active {
+            opacity: 1;
+            z-index: 1;
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #00d4ff;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        p, li {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            color: #e0e6ed;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #00ff88;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 30px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0, 212, 255, 0.3);
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 255, 136, 0.1) 100%);
+            border-left: 4px solid #00d4ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 25px;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 15px;
+            border: 2px solid #00d4ff;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #00ff88;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: #00d4ff;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding-left: 30px;
+            position: relative;
+            margin-bottom: 15px;
+        }
+
+        ul li:before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00ff88;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            gap: 15px;
+            z-index: 100;
+        }
+
+        .nav-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 212, 255, 0.2);
+            border: 2px solid #00d4ff;
+            color: #00d4ff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            background: #00d4ff;
+            color: #0a0e27;
+            transform: scale(1.1);
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            font-size: 1.2rem;
+            color: #00d4ff;
+            z-index: 100;
+        }
+
+        .spiral-icon {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .timeline-item:before {
+            content: "";
+            position: absolute;
+            left: -40px;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #00ff88;
+            border: 3px solid #0a0e27;
+        }
+
+        .timeline-item:after {
+            content: "";
+            position: absolute;
+            left: -31px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% - 20px);
+            background: #00d4ff;
+        }
+
+        .timeline-item:last-child:after {
+            display: none;
+        }
+
+        .conclusion-box {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 255, 136, 0.15) 100%);
+            border-radius: 20px;
+            padding: 40px;
+            border: 2px solid #00d4ff;
+            margin-top: 30px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(0, 212, 255, 0.2);
+        }
+
+        th {
+            background: rgba(0, 212, 255, 0.2);
+            color: #00ff88;
+            font-weight: 600;
+        }
+
+        .icon-grid {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+        }
+
+        .icon-item {
+            text-align: center;
+            flex: 1;
+        }
+
+        .icon-circle {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00d4ff 0%, #00ff88 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-size: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0, 212, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-content" style="text-align: center;">
+                <svg class="spiral-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50,50 Q50,30 60,30 T70,40 T70,50 T60,60 T50,60 T40,50 T40,40 T50,30" 
+                          fill="none" stroke="url(#gradient)" stroke-width="3"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00ff88;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1>LA SPIRULINE</h1>
+                <p class="subtitle">Arthrospira - Le Super-Aliment du Futur</p>
+                <div class="icon-grid" style="margin-top: 60px;">
+                    <div class="icon-item">
+                        <div class="icon-circle">🌊</div>
+                        <p>Cyanobactérie</p>
+                    </div>
+                    <div class="icon-item">
+                        <div class="icon-circle">💪</div>
+                        <p>Riche en Protéines</p>
+                    </div>
+                    <div class="icon-item">
+                        <div class="icon-circle">🌱</div>
+                        <p>Durable</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 2: Qu'est-ce que la spiruline -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🔬 Qu'est-ce que la Spiruline ?</h2>
+                <div class="grid-2">
+                    <div>
+                        <div class="highlight-box">
+                            <h3>Définition</h3>
+                            <p>Cyanobactérie filamenteuse du genre <strong>Arthrospira</strong> (famille des Microcoleaceae)</p>
+                        </div>
+                        <ul>
+                            <li>Micro-organisme photosynthétique procarionte</li>
+                            <li>Forme hélicoïdale caractéristique</li>
+                            <li>Espèces principales : <em>A. platensis</em> et <em>A. maxima</em></li>
+                            <li>Paroi de type Gram négatif</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div class="card">
+                            <h3>Caractéristiques</h3>
+                            <ul>
+                                <li>Contient chlorophylle et phycobiliprotéines</li>
+                                <li>Fort pouvoir photosynthétique</li>
+                                <li>Couleur vert-bleuté distinctive</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="margin-top: 20px;">
+                            <h3>Habitat Naturel</h3>
+                            <ul>
+                                <li>Eaux chaudes (~35°C)</li>
+                                <li>Riches en sels minéraux</li>
+                                <li>pH très élevé (8-11)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: Histoire et Découverte -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📜 Histoire et Découverte</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h3>Antiquité - Mésoamérique</h3>
+                        <p>Les Aztèques récoltaient le <strong>tecuitlatl</strong> sur le lac Texcoco (Mexique)</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Tradition Africaine</h3>
+                        <p>La tribu Kanembu du Tchad récolte le <strong>dihe</strong>, une pâte séchée de spiruline</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>1940 - Redécouverte</h3>
+                        <p>Pierre Dangeard (phytologue belge) signale le dihe du Tchad</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>1964-1965 - Confirmation Scientifique</h3>
+                        <p>Jean Leonard confirme que le dihe est constitué d'Arthrospira lors d'une expédition transsaharienne</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h3>Années 1970 - Valorisation Moderne</h3>
+                        <p>La FAO et la NASA promeuvent la spiruline comme <strong>"aliment du futur"</strong></p>
+                        <p style="margin-top: 10px; color: #00ff88;">✓ Complément pour astronautes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: Valeur Nutritionnelle -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🥗 Valeur Nutritionnelle Exceptionnelle</h2>
+                <div class="grid-3" style="margin-bottom: 30px;">
+                    <div class="stat-box">
+                        <span class="stat-number">55-70%</span>
+                        <span class="stat-label">Protéines</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">15-25%</span>
+                        <span class="stat-label">Glucides</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-number">5-7%</span>
+                        <span class="stat-label">Lipides</span>
+                    </div>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Vitamines</h3>
+                        <ul>
+                            <li>Vitamines B (B1, B2, B6, B9)</li>
+                            <li>Provitamine A (bêta-carotène)</li>
+                            <li>Vitamine E et K1</li>
+                            <li>Vitamine B12 (forme analogue)</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Composés Bioactifs</h3>
+                        <ul>
+                            <li>Acide γ-linolénique (oméga-6)</li>
+                            <li>Phycocyanine (antioxydant)</li>
+                            <li>Chlorophylle</li>
+                            <li>Caroténoïdes</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="highlight-box" style="margin-top: 20px;">
+                    <p style="text-align: center; font-size: 1.5rem;">
+                        <strong>Super-Aliment</strong> reconnu par la FAO comme "protéine hautement digestible"
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 5: Culture de la Spiruline -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🌱 Culture de la Spiruline</h2>
+                <div class="grid-2">
+                    <div>
+                        <div class="card">
+                            <h3>Conditions Optimales</h3>
+                            <ul>
+                                <li><strong>Température :</strong> 30-35°C (max 37°C)</li>
+                                <li><strong>pH :</strong> 9-10 (très alcalin)</li>
+                                <li><strong>Profondeur :</strong> 15-30 cm</li>
+                                <li><strong>Agitation :</strong> Roue à palettes ou aération</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="margin-top: 20px;">
+                            <h3>Milieu de Culture</h3>
+                            <ul>
+                                <li>Carbonates et bicarbonates de sodium</li>
+                                <li>Nitrates et phosphates</li>
+                                <li>Fer et oligo-éléments</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card">
+                            <h3>Installations</h3>
+                            <ul>
+                                <li>Bassins circulaires ou en serpentin (raceways)</li>
+                                <li>Exposition à la lumière du soleil</li>
+                                <li>Photobioréacteurs (industriel)</li>
+                                <li>Serres automatisées ou tropicales</li>
+                            </ul>
+                        </div>
+                        <div class="card" style="margin-top: 20px;">
+                            <h3>Récolte et Transformation</h3>
+                            <ul>
+                                <li>Filtration à travers tamis fin</li>
+                                <li>Concentration par centrifugation</li>
+                                <li>Séchage à basse température</li>
+                                <li>Transformation en poudre ou comprimés</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 6: Régime Alimentaire - Volailles -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🐔 Régime Alimentaire - Volailles</h2>
+                <div class="highlight-box">
+                    <h3>Dosage : 0,3 à 5% de la ration (3-50 g/kg)</h3>
+                </div>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Poulets de Chair</h3>
+                        <ul>
+                            <li><strong>Gain de poids :</strong> Augmentation significative</li>
+                            <li><strong>Conversion alimentaire :</strong> Améliorée</li>
+                            <li><strong>Stress (coccidiose) :</strong> Meilleure récupération</li>
+                            <li><strong>Digestibilité azotée :</strong> Plus élevée</li>
+                            <li><strong>Activité antioxydante :</strong> Accrue</li>
+                        </ul>
+                    </div>
+                    <div class="card">
+                        <h3>Poules Pondeuses</h3>
+                        <ul>
+                            <li><strong>Production :</strong> Nombre d'œufs augmenté</li>
+                            <li><strong>Jaune d'œuf :</strong> Plus orange (caroténoïdes)</li>
+                            <li><strong>Cholestérol :</strong> Tendance à diminuer</li>
+                            <li><strong>Qualité nutritionnelle :</strong> Améliorée</li>
+                            <li><strong>Pigmentation :</strong> Accrue</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="conclusion-box" style="margin-top: 30px;">
+                    <p style="text-align: center; font-size: 1.4rem;">
+                        ✓ Amélioration de la performance sans effets secondaires indésirables
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 7: Régime Alimentaire - Ruminants -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🐄 Régime Alimentaire - Ruminants</h2>
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Vaches Laitières</h3>
+                        <p><strong>Étude Manzocchi et al., 2020</strong></p>
+                        <p>Remplacement de 6% de tourteau de soja par 5% de spiruline</p>
+                        <ul>
+                            <li><strong>Rendement laitier :</strong> Maintenu</li>
+                            <li><strong>Composition lipides/protéines :</strong> Inchangée</li>
+                            <li><strong>β-carotène du lait :</strong> Augmenté ✓</li>
+                            <li><strong>Acide γ-linolénique :</strong> Proportion accrue ✓</li>
+                        </ul>
+                        <div class="highlight-box" style="margin-top: 15px;">
+                            <p>Enrichissement des composés bénéfiques sans perte de production</p>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3>Petits Ruminants (Agneaux)</h3>
+                        <p><strong>Dosage : 1-2 g / 10 kg de poids corporel</strong></p>
+                        <ul>
+                            <li><strong>Poids vif final :</strong> Hausse significative</li>
+                            <li><strong>Gain moyen quotidien (ADG) :</strong> Supérieur</li>
+                            <li><strong>Bilan sanguin :</strong> Amélioré</li>
+                            <li><strong>Condition corporelle :</strong> Meilleure</li>
+                            <li><strong>Protéines microbiennes :</strong> Production favorisée dans le rumen</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="stat-box" style="margin-top: 30px;">
+                    <p style="font-size: 1.3rem;">
+                        <strong>~20% de la spiruline échappe à la dégradation ruminale</strong><br>
+                        <span style="color: #00ff88;">→ Protéine digeste de grande valeur pour l'animal</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Comparaison avec autres compléments -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>⚖️ Comparaison avec Autres Compléments</h2>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Critère</th>
+                                <th>Spiruline</th>
+                                <th>Tourteau de Soja</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Protéines</strong></td>
+                                <td style="color: #00ff88;">55-70% (équivalent ou supérieur)</td>
+                                <td>44-48%</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Acides aminés essentiels</strong></td>
+                                <td style="color: #00ff88;">Profil complet</td>
+                                <td>Bon profil</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Lipides bénéfiques</strong></td>
+                                <td style="color: #00ff88;">γ-linolénique (oméga-6)</td>
+                                <td>Limité</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Antioxydants</strong></td>
+                                <td style="color: #00ff88;">Phycocyanine, caroténoïdes</td>
+                                <td>Absents</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Durabilité</strong></td>
+                                <td style="color: #00ff88;">Efficiente (eau/surface)</td>
+                                <td>Moins efficiente</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Coût</strong></td>
+                                <td style="color: #f59e0b;">Plus élevé</td>
+                                <td style="color: #00ff88;">Moins cher</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid-2" style="margin-top: 30px;">
+                    <div class="highlight-box">
+                        <h3>Avantages Uniques</h3>
+                        <ul>
+                            <li>Profil nutritionnel supérieur</li>
+                            <li>Enrichissement des produits animaux</li>
+                            <li>Propriétés immunostimulantes</li>
+                            <li>Peut remplacer partiellement le soja</li>
+                        </ul>
+                    </div>
+                    <div class="highlight-box">
+                        <h3>Utilisation</h3>
+                        <ul>
+                            <li>Complément plutôt qu'aliment de base</li>
+                            <li>Justifié par la valeur ajoutée</li>
+                            <li>Idéal pour agriculture biologique</li>
+                            <li>Aquaculture durable</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 9: Résultats Globaux -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>📊 Résultats Globaux (Études Post-2015)</h2>
+                <div class="grid-3" style="margin-bottom: 30px;">
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">📈</div>
+                        <h3>Performance</h3>
+                        <p>Amélioration de la croissance et de la conversion alimentaire</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">🛡️</div>
+                        <h3>Immunité</h3>
+                        <p>Renforcement du système immunitaire et résistance au stress</p>
+                    </div>
+                    <div class="card" style="text-align: center;">
+                        <div style="font-size: 3rem; margin-bottom: 15px;">⭐</div>
+                        <h3>Qualité</h3>
+                        <p>Amélioration de la qualité des produits (viande, œufs, lait)</p>
+                    </div>
+                </div>
+                <div class="highlight-box">
+                    <h3>Bénéfices Confirmés</h3>
+                    <div class="grid-2">
+                        <ul>
+                            <li>Gain de poids accru</li>
+                            <li>Meilleure conversion alimentaire</li>
+                            <li>Digestibilité améliorée</li>
+                            <li>Activité antioxydante renforcée</li>
+                        </ul>
+                        <ul>
+                            <li>Enrichissement en nutriments bénéfiques</li>
+                            <li>Pigmentation améliorée</li>
+                            <li>Bilan sanguin optimisé</li>
+                            <li>Aucun effet secondaire majeur</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="conclusion-box" style="margin-top: 30px;">
+                    <p style="text-align: center; font-size: 1.5rem;">
+                        <strong>La spiruline améliore les performances animales et la qualité des produits sans effets néfastes sur la productivité</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 10: Conclusion -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2>🎯 Conclusion et Perspectives</h2>
+                <div class="grid-2">
+                    <div>
+                        <div class="card" style="background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(0, 255, 136, 0.15) 100%);">
+                            <h3>✓ Points Forts</h3>
+                            <ul>
+                                <li><strong>Richesse nutritionnelle exceptionnelle</strong></li>
+                                <li>Protéines de haute qualité (55-70%)</li>
+                                <li>Vitamines, minéraux, acides gras essentiels</li>
+                                <li>Propriétés antioxydantes et immunostimulantes</li>
+                                <li>Durabilité (faible empreinte sol/eau)</li>
+                                <li>Réduction dépendance aux importations de soja</li>
+                                <li>Reconnue par FAO et NASA</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card" style="background: linear-gradient(135deg, rgba(245, 158, 11, 0.15) 0%, rgba(239, 68, 68, 0.15) 100%);">
+                            <h3>⚠️ Limitations</h3>
+                            <ul>
+                                <li><strong>Coût de production élevé</strong></li>
+                                <li>Nécessité d'énergie (température, séchage)</li>
+                                <li>Risque de contaminations</li>
+                                <li>Modification aspect des produits (couleur)</li>
+                                <li>Variabilité de composition</li>
+                                <li>Contrôle qualité strict nécessaire</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="conclusion-box" style="margin-top: 30px;">
+                    <h3 style="text-align: center; margin-bottom: 20px;">🔮 Perspectives d'Avenir</h3>
+                    <div class="grid-2">
+                        <ul>
+                            <li>Optimisation agronomique (souches à rendement accru)</li>
+                            <li>Photobioréacteurs et serres contrôlées</li>
+                            <li>Formulation avec probiotiques et autres algues</li>
+                        </ul>
+                        <ul>
+                            <li>Généralisation en agriculture biologique</li>
+                            <li>Aquaculture durable</li>
+                            <li>Complément standard de l'alimentation animale</li>
+                        </ul>
+                    </div>
+                    <p style="text-align: center; font-size: 1.6rem; margin-top: 30px; color: #00ff88;">
+                        <strong>La spiruline : un outil nutritionnel efficace pour l'avenir de l'élevage</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Merci -->
+        <div class="slide">
+            <div class="slide-content" style="text-align: center;">
+                <svg class="spiral-icon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="width: 120px; height: 120px;">
+                    <path d="M50,50 Q50,30 60,30 T70,40 T70,50 T60,60 T50,60 T40,50 T40,40 T50,30" 
+                          fill="none" stroke="url(#gradient2)" stroke-width="4"/>
+                    <defs>
+                        <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#00d4ff;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00ff88;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <h1 style="margin-top: 40px;">MERCI</h1>
+                <p class="subtitle">Questions ?</p>
+                <div class="highlight-box" style="margin-top: 60px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    <p style="font-size: 1.2rem; line-height: 1.8;">
+                        <strong>Sources :</strong><br>
+                        Analyses bibliographiques récentes (articles scientifiques et rapports FAO)<br>
+                        Avis d'experts (ANSES 2017)<br>
+                        Études post-2015 sur l'alimentation animale
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="slide-counter">
+        <span id="current-slide">1</span> / <span id="total-slides">11</span>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-btn" id="prev-btn">←</button>
+        <button class="nav-btn" id="next-btn">→</button>
+    </div>
+
+    <script>
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slide');
+        const totalSlides = slides.length;
+        const currentSlideSpan = document.getElementById('current-slide');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        function showSlide(index) {
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[index].classList.add('active');
+            currentSlideSpan.textContent = index + 1;
+        }
+
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            showSlide(currentSlide);
+        }
+
+        nextBtn.addEventListener('click', nextSlide);
+        prevBtn.addEventListener('click', prevSlide);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') {
+                e.preventDefault();
+                nextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                e.preventDefault();
+                prevSlide();
+            }
+        });
+
+        document.getElementById('total-slides').textContent = totalSlides;
+    </script>
+</body>
+</html>
